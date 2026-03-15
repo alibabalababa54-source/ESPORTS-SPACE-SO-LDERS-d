@@ -28,6 +28,7 @@
             background-attachment: fixed;
         }
 
+        /* Üst İletişim Şeridi */
         .top-contact-bar {
             background: var(--primary);
             padding: 20px 8%;
@@ -61,11 +62,13 @@
         .container { padding: 60px 8%; max-width: 1400px; margin: auto; }
         .section-title { font-family: 'Orbitron', sans-serif; color: var(--primary); font-size: 35px; text-align: center; margin-bottom: 60px; letter-spacing: 10px; border-bottom: 2px solid var(--primary); display: inline-block; width: 100%; padding-bottom: 10px; text-transform: uppercase; }
 
+        /* OYUNCU KARTLARI VE HOVER EFEKTİ */
         .player-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px; }
         .player-card {
             background: #111; height: 550px; position: relative; overflow: hidden;
             border: 2px solid #333; border-radius: 10px; transition: 0.4s;
             display: flex; flex-direction: column; justify-content: flex-end;
+            cursor: pointer;
         }
         .player-card:hover { border-color: var(--primary); box-shadow: 0 0 40px rgba(255, 208, 0, 0.4); }
         
@@ -73,6 +76,7 @@
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
             object-fit: cover; filter: brightness(0.7); transition: 0.5s; z-index: 1;
         }
+        .player-card:hover .player-img { filter: brightness(0.2) scale(1.05); }
 
         .player-name-overlay {
             position: relative; z-index: 3;
@@ -80,6 +84,7 @@
             background: linear-gradient(to top, rgba(0,0,0,1) 80%, transparent);
             border-bottom: 5px solid var(--primary);
             text-align: center;
+            transition: 0.4s;
         }
         
         .player-nickname {
@@ -92,13 +97,51 @@
             text-transform: uppercase;
         }
 
+        .player-card:hover .player-name-overlay { transform: translateY(-200px); opacity: 0; }
+
+        /* BİLGİ PANELLERİ (Hover ile açılan) */
+        .player-stats {
+            position: absolute; bottom: -100%; left: 0; width: 100%; height: 60%;
+            background: rgba(0,0,0,0.95); padding: 35px; transition: 0.5s;
+            border-top: 4px solid var(--primary); z-index: 4;
+            text-align: left;
+        }
+        .player-card:hover .player-stats { bottom: 0; }
+
+        .stat-line { margin-bottom: 12px; border-bottom: 1px solid rgba(255,208,0,0.2); padding-bottom: 5px; }
+        .stat-label { font-family: 'Orbitron'; font-size: 11px; color: var(--primary); display: block; letter-spacing: 2px; text-transform: uppercase; }
+        .stat-value { font-size: 18px; color: white; font-weight: 700; }
+
+        /* HAKKIMIZDA - GENİŞLETİLMİŞ */
         .about-box {
             background: var(--panel); padding: 70px 40px; border: 3px solid var(--primary);
             margin-bottom: 80px; text-align: center; border-radius: 15px;
+            box-shadow: inset 0 0 50px rgba(var(--primary-rgb), 0.1);
         }
-        .about-box p { font-size: 28px; line-height: 1.6; color: #fff; }
+        .about-box h2 { font-size: 40px; margin-bottom: 30px; letter-spacing: 5px; color: var(--primary); text-transform: uppercase; }
+        .about-box p { font-size: 22px; line-height: 1.8; color: #fff; max-width: 1100px; margin: auto; font-weight: 500; text-align: justify; }
 
-        footer { text-align: center; padding: 80px; color: #555; font-family: 'Orbitron'; font-size: 14px; }
+        /* İLETİŞİM GRİD */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-card { background: var(--panel); padding: 50px; border: 2px solid #222; border-radius: 10px; }
+        
+        .social-link {
+            background: #000; border: 2px solid #333; padding: 25px;
+            text-align: left; border-radius: 8px; transition: 0.3s;
+            text-decoration: none; color: white; display: flex; align-items: center; gap: 25px;
+            margin-bottom: 15px;
+        }
+        .social-link:hover { border-color: var(--primary); background: rgba(var(--primary-rgb),0.1); transform: translateX(10px); }
+        .social-link i { font-size: 45px; color: var(--primary); }
+        .social-link div { display: flex; flex-direction: column; }
+        .social-link span { font-family: 'Orbitron'; font-size: 14px; color: var(--primary); }
+        .social-link strong { font-size: 24px; }
+
+        input, textarea { width: 100%; padding: 20px; background: #000; border: 2px solid #333; color: white; margin-bottom: 20px; font-size: 18px; font-family: 'Oswald'; }
+        .send-btn { width: 100%; padding: 25px; background: var(--primary); border: none; font-family: 'Orbitron'; font-weight: 900; font-size: 20px; cursor: pointer; transition: 0.3s; }
+        .send-btn:hover { background: #fff; box-shadow: 0 0 30px #fff; color: #000; }
+
+        footer { text-align: center; padding: 80px; color: #333; font-family: 'Orbitron'; font-size: 14px; border-top: 1px solid #111; }
     </style>
 </head>
 <body>
@@ -113,26 +156,88 @@
 </nav>
 
 <div class="container">
+    
     <h2 class="section-title">OPERASYONEL KADRO</h2>
     <div class="player-grid">
         <div class="player-card">
             <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" class="player-img">
             <div class="player-name-overlay"><div class="player-nickname">medes</div></div>
+            <div class="player-stats">
+                <div class="stat-line"><span class="stat-label">BİRİM KODU</span><span class="stat-value">medes-fragger</span></div>
+                <div class="stat-line"><span class="stat-label">ROLU</span><span class="stat-value">FRONT-LINE ASSAULT</span></div>
+                <div class="stat-line"><span class="stat-label">UZMANLIK</span><span class="stat-value">Agresif Push</span></div>
+            </div>
         </div>
+
         <div class="player-card">
             <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=800" class="player-img">
             <div class="player-name-overlay"><div class="player-nickname">Venom</div></div>
+            <div class="player-stats">
+                <div class="stat-line"><span class="stat-label">BİRİM KODU</span><span class="stat-value">Venom-İGL</span></div>
+                <div class="stat-line"><span class="stat-label">ROLU</span><span class="stat-value">TACTICAL COMMANDER (IGL)</span></div>
+                <div class="stat-line"><span class="stat-label">UZMANLIK</span><span class="stat-value">Oyun Kurucu</span></div>
+            </div>
+        </div>
+
+        <div class="player-card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800" class="player-img">
+            <div class="player-name-overlay"><div class="player-nickname">aron</div></div>
+            <div class="player-stats">
+                <div class="stat-line"><span class="stat-label">BİRİM KODU</span><span class="stat-value">aron-support</span></div>
+                <div class="stat-line"><span class="stat-label">ROLU</span><span class="stat-value">FIELD LOGISTICS</span></div>
+                <div class="stat-line"><span class="stat-label">UZMANLIK</span><span class="stat-value">Alan Savunması</span></div>
+            </div>
+        </div>
+
+        <div class="player-card">
+            <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800" class="player-img">
+            <div class="player-name-overlay"><div class="player-nickname">blaze</div></div>
+            <div class="player-stats">
+                <div class="stat-line"><span class="stat-label">BİRİM KODU</span><span class="stat-value">blaze-2nd İGL</span></div>
+                <div class="stat-line"><span class="stat-label">ROLU</span><span class="stat-value">RECON SCOUT</span></div>
+                <div class="stat-line"><span class="stat-label">UZMANLIK</span><span class="stat-value">İstihbarat</span></div>
+            </div>
         </div>
     </div>
 
-    <div class="about-box">
-        <h2>HAKKIMIZDA</h2>
-        <p>BİZ İZMİR MERKEZLİ SPACE SOLDIERS ESPOR BİRLİĞİYİZ.</p>
+    <div class="about-box" id="hakkimizda">
+        <h2>HAKKIMIZDA // MISSION</h2>
+        <p>
+            BİZ İZMİR MERKEZLİ <strong>SPACE SOLDIERS</strong> ESPOR BİRLİĞİYİZ. SADECE BİR OYUN TAKIMI DEĞİL, PUBG ARENASINDA DİSİPLİN VE STRATEJİYİ İLKE EDİNMİŞ BİR OPERASYON MERKEZİYİZ. 
+            <br><br>
+            KURULDUĞUMUZ GÜNDEN BU YANA, TEKNOLOJİK ÜSTÜNLÜĞÜ VE TAKIM RUHUNU BİRLEŞTİREREK REKABETÇİ ARENADA KESKİN SİLAHŞÖRLÜĞÜMÜZLE FARK YARATIYORUZ. HER BİR OYUNCUMUZ KENDİ ALANINDA UZMANLAŞMIŞ, YÜKSEK BASINÇ ALTINDA KARAR VERME YETENEĞİNE SAHİP ELİT BİRİMLERDEN OLUŞUR. HEDEFİMİZ SADECE KAZANMAK DEĞİL, ESPOR DÜNYASINDA KALICI BİR İZ BIRAKMAK VE YENİ NESİL OYUNCULARA İLHAM OLMAKTIR.
+        </p>
+    </div>
+
+    <h2 class="section-title">KOMUTA MERKEZİ BAĞLANTISI</h2>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3 style="font-family: 'Orbitron'; color: var(--primary); margin-bottom: 25px;">DİREKT HATLAR</h3>
+            <a href="https://instagram.com/35beytooo_35" target="_blank" class="social-link">
+                <i class="fab fa-instagram"></i>
+                <div><span>INSTAGRAM</span><strong>35beytooo_35</strong></div>
+            </a>
+            <a href="tel:05079948380" class="social-link">
+                <i class="fas fa-phone-alt"></i>
+                <div><span>ACİL İLETİŞİM</span><strong>0507 994 83 80</strong></div>
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <h3 style="font-family: 'Orbitron'; color: var(--primary); margin-bottom: 25px;">RAPOR GÖNDER</h3>
+            <form>
+                <input type="text" placeholder="ADINIZ / KOD ADINIZ">
+                <input type="email" placeholder="E-POSTA ADRESİNİZ">
+                <textarea rows="5" placeholder="MESAJINIZ..."></textarea>
+                <button type="submit" class="send-btn">SİNYALİ GÖNDER</button>
+            </form>
+        </div>
     </div>
 </div>
 
 <footer>
-    <p>SPACE SOLDIERS // 2026</p>
+    <p>SPACE SOLDIERS // DESIGNED FOR THE ELITE // 2026</p>
+    <p style="margin-top: 20px; font-size: 18px;">IZMIR UNIT: 0507 994 83 80 | @35beytooo_35</p>
 </footer>
 
 </body>
